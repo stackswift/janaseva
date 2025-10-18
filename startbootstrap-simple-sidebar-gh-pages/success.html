@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>✅ Success | Document Submitted</title>
+    <link rel="icon" type="image/png" href="logo.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-md text-center">
+    <div class="text-green-600 text-4xl mb-3">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h2 class="text-2xl font-bold mb-2" role="status">Submission Successful!</h2>
+    <p class="text-gray-700 text-lg mb-4">Your request has been received.</p>
+
+    <div class="bg-gray-100 p-4 rounded mb-4">
+      <p class="mb-2"><strong>📞 Phone:</strong> <span id="phoneOutput">--</span></p>
+      <p><strong>⏳ Estimated Wait Time:</strong> 30–40 minutes</p>
+    </div>
+
+    <a href="#" id="submitAnotherBtn" class="inline-block mt-3 mb-2 px-5 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50 transition">Submit Another Request</a>
+    <a href="dashboard.html" class="inline-block mt-2 bg-green-600 text-white px-5 py-2 rounded hover:bg-green-700 transition">Back to Home</a>
+  </div>
+
+  <!-- Font Awesome -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    // Get phone number from session storage or use default
+    const storedPhone = sessionStorage.getItem("customerNumber");
+    const phone = storedPhone || "9019880380";
+    document.getElementById("phoneOutput").textContent = phone;
+    
+    // Clear the phone number from session storage after displaying
+    if (storedPhone) {
+      sessionStorage.removeItem("customerNumber");
+    }
+
+    // Handle "Submit Another Request" button - redirect to previous page
+    document.getElementById("submitAnotherBtn").addEventListener("click", function(e) {
+      e.preventDefault();
+      
+      // Get the previous page from session storage
+      const previousPage = sessionStorage.getItem("previousPage");
+      
+      // Default to income-caste.html if no previous page is stored
+      const redirectPage = previousPage || "income-caste.html";
+      
+      // Clear the previous page from session storage
+      if (previousPage) {
+        sessionStorage.removeItem("previousPage");
+      }
+      
+      // Redirect to the appropriate page
+      window.location.href = redirectPage;
+    });
+  </script>
+</body>
+</html>
